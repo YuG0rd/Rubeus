@@ -555,6 +555,8 @@ namespace Rubeus {
                 if (dmsaKeyPackage != null)
                 {
                     string etypeName, cKeyValue;
+                    TimeSpan expirationIntervalDelta, fetchIntervalDelta;
+                    DateTime expirationDateTime, fetchDateTime;
                     foreach (var encryptionKey in dmsaKeyPackage.currentKeys.EncryptionKeys)
                     {
                         etypeName = Enum.GetName(typeof(Interop.KERB_ETYPE), encryptionKey.keytype);
@@ -575,6 +577,12 @@ namespace Rubeus {
                             Console.WriteLine("{0}Previous Keys for {1}: ({2}) {3}", indent, userName, etypeName, cKeyValue);
                         }
                     }
+                    expirationIntervalDelta = TimeSpan.FromSeconds(dmsaKeyPackage.expirationInterval.ToFileTime() / 10_000_000);
+                    expirationDateTime = DateTime.Now + expirationIntervalDelta;
+                    Console.WriteLine("{0}Expiration-Interval      :  {1}s - ({2})", indent, expirationIntervalDelta.TotalSeconds, expirationDateTime.ToString());
+                    fetchIntervalDelta = TimeSpan.FromSeconds(dmsaKeyPackage.fetchInterval.ToFileTime() / 10_000_000);
+                    fetchDateTime = DateTime.Now + fetchIntervalDelta;
+                    Console.WriteLine("{0}Fetch-Interval           :  {1}s - ({2})", indent, fetchIntervalDelta.TotalSeconds, fetchDateTime.ToString());
                 }
 
 
